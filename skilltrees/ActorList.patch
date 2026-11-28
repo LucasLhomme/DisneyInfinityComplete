@@ -1,0 +1,53 @@
+do
+-- Target: ActorList constant in toybox_actors.lua; core syntax only.
+if Data and Data.DBName == "ActorList" and Data.Records then
+    local records = Data.Records
+    local function add(name, dna)
+        local i = 1
+        while i <= #records do
+            if records[i] and records[i].Name == name then return end
+            i = i + 1
+        end
+        records[#records+1] = {Name=name, Type="Avatar", SubType="Infinity", Parms="DNAFile=characters/" .. dna .. ".dnax;"}
+    end
+    add("av_luigi", "cars_luigi")
+    add("av_chickhicks", "cars_chickhicks")
+end
+
+end
+
+do
+if Data and Data.DBName=="ActorList" and Data.Records then
+ local recs=Data.Records; local found=false; local i=1
+ while i<=#recs do if recs[i] and recs[i].Name=="av_fillmore" then recs[i].Type="Avatar";recs[i].Parms="DNAFile=characters/cars_fillmore.dnax;";found=true end;i=i+1 end
+ if not found then recs[#recs+1]={Name="av_fillmore",Type="Avatar",SubType="Infinity",Parms="DNAFile=characters/cars_fillmore.dnax;"} end
+end
+
+end
+
+do
+if Data and Data.DBName=="ActorList" and Data.Records then
+ local recs=Data.Records; local found=false; local i=1
+ while i<=#recs do if recs[i] and recs[i].Name=="av_finn" then recs[i].Type="Avatar";recs[i].Parms="DNAFile=characters/cars_finn.dnax;";found=true end;i=i+1 end
+ if not found then recs[#recs+1]={Name="av_finn",Type="Avatar",SubType="Infinity",Parms="DNAFile=characters/cars_finn.dnax;"} end
+end
+
+end
+
+do
+if Data and Data.DBName=="ActorList" and Data.Records then
+ local recs=Data.Records; local found=false; local i=1
+ while i<=#recs do if recs[i] and recs[i].Name=="av_cars_flo" then recs[i].Type="Avatar";recs[i].Parms="DNAFile=characters/cars_flo.dnax;";found=true end;i=i+1 end
+ if not found then recs[#recs+1]={Name="av_cars_flo",Type="Avatar",SubType="Infinity",Parms="DNAFile=characters/cars_flo.dnax;"} end
+end
+
+end
+
+do
+if Data and Data.DBName=="ActorList" and Data.Records then
+ local recs=Data.Records; local found=false; local i=1
+ while i<=#recs do if recs[i] and recs[i].Name=="av_ramone" then recs[i].Type="Avatar";recs[i].Parms="DNAFile=characters/cars_ramone.dnax;";found=true end;i=i+1 end
+ if not found then recs[#recs+1]={Name="av_ramone",Type="Avatar",SubType="Infinity",Parms="DNAFile=characters/cars_ramone.dnax;"} end
+end
+
+end

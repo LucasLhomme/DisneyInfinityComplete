@@ -1,4 +1,4 @@
-# Disney Infinity Complete — Version 1.0.0
+# Disney Infinity Complete — Version 1.1.0-preview.1
 
 ![Disney Infinity Complete Heroes](preview.png)
 
@@ -11,7 +11,7 @@ This mod surfaces all 11 fully completed official figures and costumes that alre
 
 > [!NOTE]
 > **No game files are modified on disk.** All unlocks and hooks are applied cleanly in memory at runtime.
-> Every character features **100% complete official models, textures, animations, voice lines, combat combos, super moves, and progression skill trees**.
+> The original 11 figures and costumes feature **100% complete official models, textures, animations, voice lines, combat combos, super moves, and progression skill trees**.
 
 ---
 
@@ -54,7 +54,7 @@ A dedicated section for modders and curious players to explore unreleased Disney
 ## 📦 Installation (Steam / Nexus Mods)
 
 1. Download the mod from [Nexus Mods](https://www.nexusmods.com/disneyInfinity3goldedition/mods/121) or [GitHub Releases](https://github.com/LucasLhomme/DisneyInfinityComplete/releases/tag/v1.0.0).
-2. Install [CrabeLoader](https://github.com/LucasLhomme/CrabeLoader) (v0.2.0 or higher) and [CrabeMenu](https://github.com/LucasLhomme/CrabeMenu).
+2. Install [CrabeLoader](https://github.com/LucasLhomme/CrabeLoader) (v1.1.0 or higher, with loose UI material support) and [CrabeMenu](https://github.com/LucasLhomme/CrabeMenu).
 3. Extract `DisneyInfinityComplete-v1.0.0.zip` and place the `complete` folder into your game's `mods/` directory:
    ```
    Disney Infinity 3.0 Gold Edition/
@@ -74,3 +74,25 @@ A dedicated section for modders and curious players to explore unreleased Disney
 - **100% Safe:** No vanilla files are modified on disk. Safe to add or remove at any time.
 - **CrabeMenu:** Fully integrated into the F5 menu with real-time character swapping.
 - **Save Games:** Safe for existing save games and progression.
+
+## Experimental Cars additions
+
+Luigi, Chick Hicks, Finn McMissile, Fillmore, Flo, and Ramone are available in
+the native character grid and the **Cars (Experimental)** menu. Their native
+models use the game's existing character archives. Loose HUD portraits and
+loadout artwork (with figure bases), textures, and readable loadout names are bundled.
+
+Use a CrabeLoader build with `Crabe.Vfs.supportsLooseMaterials` support; the
+version number alone may not identify older development builds with this feature.
+Disable or remove the separate `GTA_Cars_Addition` mod when using this version.
+The original 11 character declarations and LegacyPlaysets patch are retained.
+
+These six additions do not have restored dedicated skill trees. Engine noises,
+horns, and dialogue are incomplete and remain under investigation. No audio-test
+mod, sound banks, or replacement bankloads.bdp are included in this integration.
+Existing Complete sound-table overrides in other installations are not migrated.
+
+For a source installation, copy mod.json, disney_infinity_complete.lua,
+characters/, skilltrees/, and assets/ together into one mod folder.
+Offline integration checks pass; this combined package still needs an in-game
+test with the standalone Cars mod disabled.

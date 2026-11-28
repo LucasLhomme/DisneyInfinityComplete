@@ -1,0 +1,51 @@
+do
+-- Target: DataMap constant in toyboxdatamap.lua; core syntax only.
+-- Native DNAs specify Characters/Car.btx, Characters/Car.bmx, Car.animtreeproject.
+if DataMap and DataMap.Actor then
+    local function add(actor, model)
+        if DataMap.Actor[actor] then return end
+        DataMap.Actor[actor] = {
+            Includes = {"car.btx|Include", "carweaponincludes|Include", "usescarenergy.assetdef|Include"},
+            Files = {
+                "DNA|characters/" .. model,
+                "AnimTreeProject|characters/car/car",
+                "Script|objects/vehicle",
+                "BehaviorMap|characters/car",
+                "Entity|characters/" .. model .. "/" .. model,
+                "Cho|uni_taillight|1", "Cho|uni_headlight|1", "Cho|vehicle_shadow|1",
+            },
+        }
+    end
+    add("av_luigi", "cars_luigi")
+    add("av_chickhicks", "cars_chickhicks")
+end
+
+end
+
+do
+if DataMap and DataMap.Actor then
+ DataMap.Actor["av_fillmore"]={Includes={"vehicle_avatarcar.auto|Include","carweaponincludes|Include"},Files={"DNA|characters/cars_fillmore","Entity|characters/cars_fillmore/cars_fillmore"}}
+end
+
+end
+
+do
+if DataMap and DataMap.Actor then
+ DataMap.Actor["av_finn"]={Includes={"vehicle_avatarcar.auto|Include","carweaponincludes|Include"},Files={"DNA|characters/cars_finn","Entity|characters/cars_finn/cars_finn"}}
+end
+
+end
+
+do
+if DataMap and DataMap.Actor then
+ DataMap.Actor["av_cars_flo"]={Includes={"vehicle_avatarcar.auto|Include","carweaponincludes|Include"},Files={"DNA|characters/cars_flo","Entity|characters/cars_flo/cars_flo"}}
+end
+
+end
+
+do
+if DataMap and DataMap.Actor then
+ DataMap.Actor["av_ramone"]={Includes={"vehicle_avatarcar.auto|Include","carweaponincludes|Include"},Files={"DNA|characters/cars_ramone","Entity|characters/cars_ramone/cars_ramone"}}
+end
+
+end

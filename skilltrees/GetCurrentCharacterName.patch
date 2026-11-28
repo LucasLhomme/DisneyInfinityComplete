@@ -1,0 +1,23 @@
+-- Load-time patch for the character loadout screen. No standard library needed.
+-- Vanilla returns "@" .. currentCharacter.Name; these hidden actor IDs lack labels.
+local C = VirtualReaderPC_Loadout
+if C and C.GetCurrentCharacterName and C.GetCurrentCharacterName ~= C._gtaCarsNameWrapper then
+    local original = C.GetCurrentCharacterName
+    local names = {
+        av_luigi = "Luigi", AV_LUIGI = "Luigi", cars_luigi = "Luigi", Cars_Luigi = "Luigi",
+        av_chickhicks = "Chick Hicks", AV_CHICKHICKS = "Chick Hicks", cars_chickhicks = "Chick Hicks", Cars_ChickHicks = "Chick Hicks",
+        av_finn = "Finn McMissile", AV_FINN = "Finn McMissile", cars_finn = "Finn McMissile", Cars_Finn = "Finn McMissile",
+        av_fillmore = "Fillmore", AV_FILLMORE = "Fillmore", cars_fillmore = "Fillmore", Cars_Fillmore = "Fillmore",
+        av_cars_flo = "Flo", AV_CARS_FLO = "Flo", av_flo = "Flo", cars_flo = "Flo", Cars_Flo = "Flo",
+        av_ramone = "Ramone", AV_RAMONE = "Ramone", cars_ramone = "Ramone", Cars_Ramone = "Ramone",
+    }
+    local function readableName(self, ...)
+        local character = self and self.currentCharacter
+        local name = character and character.Name
+        local readable = name and names[name]
+        if readable then return readable end
+        return original(self, ...)
+    end
+    C.GetCurrentCharacterName = readableName
+    C._gtaCarsNameWrapper = readableName
+end
