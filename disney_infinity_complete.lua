@@ -24,6 +24,19 @@ local HEROES = {
     { "TBX_JudyHopps_MeterMaid",    "Judy Hopps (Meter Maid)" },
 }
 
+local CARS = {
+    { "av_luigi", "Luigi" },
+    { "av_chickhicks", "Chick Hicks" },
+    { "av_finn", "Finn McMissile" },
+    { "av_fillmore", "Fillmore" },
+    { "av_cars_flo", "Flo" },
+    { "av_ramone", "Ramone" },
+}
+
+if not (Crabe.Vfs and Crabe.Vfs.supportsLooseMaterials) then
+    Crabe.write("[DI Complete] Cars artwork requires a loader build with loose UI material support.")
+end
+
 local lastChosenHeroSku = nil
 
 -- Resolves the sku_id from the character name through the VirtualReader catalog.
@@ -191,6 +204,8 @@ Crabe.Menu.register({
         items = {
             { label = "Play as a hero (instant swap) >",
               submenu = { title = "CHOOSE A HERO", items = heroItems } },
+            { label = "Cars (Experimental) >",
+              submenu = { title = "CHOOSE A CAR", items = entries(CARS, swapCharacter) } },
             { label = "Cut content & Prototypes (Experimental) >",
               submenu = {
                   title = "EXPERIMENTAL CUT CONTENT",
@@ -225,5 +240,5 @@ if Crabe.Menu.registerInCategory then
 end
 
 Crabe.Events.on("init", function()
-    Crabe.write("[DI Complete] Disney Infinity Complete active (11 heroes + verified working cut content).")
+    Crabe.write("[DI Complete] Disney Infinity Complete active (11 heroes + 6 experimental Cars + cut content).")
 end)
